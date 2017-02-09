@@ -59,12 +59,12 @@ Now you have access to [LOCAL_SHARED_PATH]/[CONTAINER_DIR] inside your docker co
 * password: hrdbms
 * sh hrdbms_start.sh
 * Instead of hrdmbs_start.sh we can run the following comand:
-  *  nohup java -agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=5010 -XX:+UseG1GC -XX:G1HeapRegionSize=2m -XX:+ParallelRefProcEnabled -XX:MaxDirectMemorySize=27772160000 -XX:+AggressiveOpts -classpath /home/hrdbms/app/bin: com.exascale.managers.HRDBMSWorker 0 &
+  *  nohup java -agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=5010 -XX:+UseG1GC -XX:G1HeapRegionSize=2m -XX:+ParallelRefProcEnabled -XX:MaxDirectMemorySize=27772160000 -XX:+AggressiveOpts -classpath /home/hrdbms/app/build/HRDBMS.jar: com.exascale.managers.HRDBMSWorker 0 &
   *  Port 5010 is opened port for debugging by IDE
 * Hrdbms client can be run locally or in docker containers:
-  *  java -agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=5005 -Xmx1G -Xms1G -classpath /home/michael/ms-project/Bitbucket/hrdbms/HRDBMS/bin: com.exascale.cli.CLI - local launch of CLI
+  *  java -agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=5005 -Xmx1G -Xms1G -classpath /home/michael/ms-project/Bitbucket/hrdbms/HRDBMS/build/HRDBMS.jar: com.exascale.cli.CLI - local launch of CLI
     *   classpath should be local path to local bin folder of the project
-  *  java -agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=5005 -Xmx1G -Xms1G -classpath /home/hrdbms/app/bin: com.exascale.cli.CLI - launch of HRDBMS client in HRDBMS node
+  *  java -agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=5005 -Xmx1G -Xms1G -classpath /home/hrdbms/app/build/HRDBMS.jar: com.exascale.cli.CLI - launch of HRDBMS client in HRDBMS node
 
 ![Server Start](images/docker/RunHRDBMS.png)
 ![CLI Start](images/docker/CLIlaunch.png)
