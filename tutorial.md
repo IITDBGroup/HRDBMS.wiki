@@ -36,17 +36,18 @@ Before executing any commands we need to connect to the cluster we have created
 connect to jdbc:hrdbms://127.0.0.1:3232
 ~~~
 
-Create a table and insert some data
+Create a table and insert some data (**REMARK**: currently commands in CLI are terminated by newline and are not allowed to have a semicolon at the end!).
 
 ~~~
-CREATE TABLE emp (name VARCHAR, salary INT);
-INSERT INTO emp VALUES ('Peter', 10000);
-INSERT INTO emp VALUES ('Bob', 30000);
-INSERT INTO emp VALUES ('Alice', 50000);
+CREATE TABLE emp (ename VARCHAR(40), salary INTEGER) NONE ALL ALL
+INSERT INTO emp VALUES ('Peter', 10000)
+INSERT INTO emp VALUES ('Bob', 30000)
+INSERT INTO emp VALUES ('Alice', 50000)
 ~~~
 
-Run your first query
+Run your first queries
 
 ~~~
-
+SELECT * FROM emp
+SELECT count(*) FROM emp
 ~~~
