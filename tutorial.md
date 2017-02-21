@@ -1,0 +1,52 @@
+# Overview
+
+This tutorial shows how to create 2 node demo deployment of HRDBMS using docker on a *nix system.
+
+## Prerequisites
+
+Check out HRDBMS from github
+
+~~~
+git clone https://github.com/IITDBGroup/HRDBMS.git HRDBMS
+~~~
+
+Also you need to have [docker](https://www.docker.com/products/overview) and [docker-compose](https://docs.docker.com/compose/install/) installed.
+
+## Start the cluster
+
+Now we spawn a 2 node cluster (one coordinator and one worker node) using `docker-compose`.
+
+~~~
+cd HRDBMS/docker/DockerCompose/demo/
+./hrdbms_start.sh
+~~~
+
+## Connect to HRDBMS and run some commands
+
+Run the following command to start an interactive session using HRDBMS's command line client
+
+~~~
+./hrdbms_client.sh
+HRDBMS> 
+~~~
+
+Before executing any commands we need to connect to the cluster we have created
+
+~~~
+connect to jdbc:hrdbms://127.0.0.1:3232
+~~~
+
+Create a table and insert some data
+
+~~~
+CREATE TABLE emp (name VARCHAR, salary INT);
+INSERT INTO emp VALUES ('Peter', 10000);
+INSERT INTO emp VALUES ('Bob', 30000);
+INSERT INTO emp VALUES ('Alice', 50000);
+~~~
+
+Run your first query
+
+~~~
+
+~~~
