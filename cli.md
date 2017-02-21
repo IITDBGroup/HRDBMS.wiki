@@ -15,7 +15,11 @@ connect to jdbc:hrdbms://hostname:port [force]
 
 Port should be the value of your `port_number` parameter in the `hparms` file (default is `3232`).  Hostname should be the hostname or ip of any coordinator.  If you specify force, it says you need to be connected to that specific coordinator and load balancing is not allowed to reroute you to a different coordinator.
 
-After that you can issue any SQL commands.  Do not end the commands with a semi-colon.  Hitting enter ends the command.  For commands that span multiple lines, just keep typing.  If you enter the command...
+After that you can issue any SQL commands.  
+
+**REMARK: Do not end the commands with a semi-colon.  Hitting enter ends the command.  For commands that span multiple lines, just keep typing.**
+
+If you enter the command...
 
 ~~~
 timing on
