@@ -37,7 +37,7 @@ Before executing any commands we need to connect to the cluster we have created
 connect to jdbc:hrdbms://127.0.0.1:3232
 ~~~
 
-Create a table and insert some data (**REMARK**: currently commands in CLI are terminated by newline and are not allowed to have a semicolon at the end!).
+Create a table and insert some data (**REMARK**: currently commands in the CLI are terminated by newline and are not allowed to have a semicolon at the end!).
 
 ~~~
 CREATE TABLE emp (ename VARCHAR(40), salary INTEGER) NONE ALL ALL
