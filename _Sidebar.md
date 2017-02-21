@@ -4,6 +4,10 @@
 
 * [Home][home]
 
+## Tutorial ##
+
+* [Demo Deployment with Docker][tutorial]
+
 ## Installation ##
 
 * [Build and Deployment][build]
@@ -25,5 +29,6 @@
 [sql]: https://github.com/IITDBGroup/HRDBMS/wiki/sql_dialect
 [cli]: https://github.com/IITDBGroup/HRDBMS/wiki/cli
 [jdbc]: https://github.com/IITDBGroup/HRDBMS/wiki/jdbc
+[tutorial]: https://github.com/IITDBGroup/HRDBMS/wiki/tutorial
 [config]: https://github.com/IITDBGroup/HRDBMS/wiki/config_file
 [docker]: https://github.com/IITDBGroup/HRDBMS/wiki/docker
