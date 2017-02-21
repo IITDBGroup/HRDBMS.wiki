@@ -17,6 +17,8 @@ Port should be the value of your port_number parameter.  Hostname should be the 
 
 After that you can issue any SQL commands.  Do not end the commands with a semi-colon.  Hitting enter ends the command.  For commands that span multiple lines, just keep typing.  If you enter the command...
 
+~~~
 timing on
+~~~
 
-You will then get timing information back for all your queries.  Type quit to exit the CLI.
+You will then get timing information back for all your queries.  Type `quit` to exit the CLI.
