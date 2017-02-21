@@ -8,6 +8,7 @@ Check out HRDBMS from github
 
 ~~~
 git clone https://github.com/IITDBGroup/HRDBMS.git HRDBMS
+cd HRDBMS
 ~~~
 
 Also you need to have [docker](https://www.docker.com/products/overview) and [docker-compose](https://docs.docker.com/compose/install/) installed.
