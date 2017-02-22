@@ -43,15 +43,43 @@ Create a table and insert some data (**REMARK**: currently commands in the CLI a
 
 ~~~
 CREATE TABLE emp (ename VARCHAR(40), salary INTEGER, PRIMARY KEY(ename)) NONE ALL,HASH,{ename} ALL,HASH,{salary}
-INSERT INTO emp VALUES ('Peter', 10000)
-INSERT INTO emp VALUES ('Bob', 30000)
-INSERT INTO emp VALUES ('Alice', 50000)
 COMMIT
+INSERT INTO emp VALUES ('Peter', 30000)
+INSERT INTO emp VALUES ('Bob',10000)
+INSERT INTO emp VALUES ('Alice', 5000)
 ~~~
 
 Run your first queries
 
 ~~~
 SELECT * FROM emp
-SELECT count(*) FROM emp
+SELECT count(*) AS x FROM emp
+~~~
+
+The output produced by the whole session should look like this:
+
+~~~
+HRDBMS> connect to jdbc:hrdbms://127.0.0.1:3232
+HRDBMS> CREATE TABLE emp (ename VARCHAR(40), salary INTEGER, PRIMARY KEY(ename)) NONE ALL,HASH,{ename} ALL,HASH,{salary}
+1 rows were modified
+HRDBMS> COMMIT
+HRDBMS> INSERT INTO emp VALUES ('Peter', 30000)
+1 rows were modified
+HRDBMS> INSERT INTO emp VALUES ('Bob',10000)
+1 rows were modified
+HRDBMS> INSERT INTO emp VALUES ('Alice', 5000)
+1 rows were modified
+HRDBMS> COMMIT
+HRDBMS> SELECT * FROM emp
+EMP.ENAME    EMP.SALARY    
+-----------------------
+ Peter       30000
+ Alice       5000
+ Bob         10000
+HRDBMS> SELECT count(*) AS x FROM emp
+X    
+-
+ 3
+
+HRDBMS> 
 ~~~
