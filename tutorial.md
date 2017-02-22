@@ -11,16 +11,18 @@ git clone https://github.com/IITDBGroup/HRDBMS.git HRDBMS
 cd HRDBMS
 ~~~
 
-Also you need to have [docker](https://www.docker.com/products/overview) and [docker-compose](https://docs.docker.com/compose/install/) installed.
+Also you need to have [docker](https://www.docker.com/products/overview) and [docker-compose](https://docs.docker.com/compose/install/) installed. Make sure that you have at least 4 GB memory allocated for docker.
 
 ## Start the cluster
 
-Now we spawn a 2 node cluster (one coordinator and one worker node) using `docker-compose`.
+Now we spawn a 3 node cluster (one coordinator and two worker nodes) using `docker-compose`.
 
 ~~~
 cd HRDBMS/docker/DockerCompose/demo/
 ./hrdbms_start.sh
 ~~~
+
+This may take a while. If you want to see what is happening under the hood you can use the `show_coordinator_log.sh` or `show_worker_log.sh WORKER_NUM` to check what each node in the cluster is working on right now (use `CTRL-C` to stop the log output).
 
 ## Connect to HRDBMS and run some commands
 
@@ -40,10 +42,11 @@ connect to jdbc:hrdbms://127.0.0.1:3232
 Create a table and insert some data (**REMARK**: currently commands in the CLI are terminated by newline and are not allowed to have a semicolon at the end!).
 
 ~~~
-CREATE TABLE emp (ename VARCHAR(40), salary INTEGER) NONE ALL ALL
+CREATE TABLE emp (ename VARCHAR(40), salary INTEGER, PRIMARY KEY(ename)) NONE ALL,HASH,{ename} ALL,HASH,{salary}
 INSERT INTO emp VALUES ('Peter', 10000)
 INSERT INTO emp VALUES ('Bob', 30000)
 INSERT INTO emp VALUES ('Alice', 50000)
+COMMIT
 ~~~
 
 Run your first queries
