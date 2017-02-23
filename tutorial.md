@@ -1,6 +1,6 @@
 # Overview
 
-This tutorial shows how to create 2 node demo deployment of HRDBMS using docker on a *nix system.
+This tutorial shows how to create 3 node demo deployment of HRDBMS using docker on a *nix system.
 
 ## Prerequisites
 
@@ -22,7 +22,7 @@ cd HRDBMS/docker/DockerCompose/demo/
 ./hrdbms_start.sh
 ~~~
 
-This may take a while. If you want to see what is happening under the hood you can use the `show_coordinator_log.sh` or `show_worker_log.sh WORKER_NUM` to check what each node in the cluster is working on right now (use `CTRL-C` to stop the log output).
+This may take a while since the system is starting up the cluster and creating the system catalog tables. If you want to see what is happening under the hood you can use the `show_coordinator_log.sh` or `show_worker_log.sh WORKER_NUM` to check what each node in the cluster is working on right now (use `CTRL-C` to stop the log output).
 
 ## Connect to HRDBMS and run some commands
 
@@ -83,3 +83,24 @@ X
 
 HRDBMS> 
 ~~~
+
+# Stopping the cluster and restarting HRDBMS
+
+To restart the HRDBMS without restarting the docker containers run
+
+~~~
+./hrdbms_restart.sh
+~~~
+
+To shutdown the cluster run
+
+~~~
+docker-compose stop
+~~~
+
+you can then restart the cluster with 
+
+~~~
+docker-compose start
+~~~
+
