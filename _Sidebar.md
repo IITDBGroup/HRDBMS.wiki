@@ -8,17 +8,22 @@
 
 * [Demo Deployment with Docker][tutorial]
 
-## Installation ##
+## Installation and Configuration ##
 
 * [Build and Deployment][build]
+* [Configuration file][config]
+* [Docker deployment][docker]
 
-## Usage ##
+## SQL ##
+
+* [SQL dialect][sql]
+* [External Tables][external]
+
+
+## Clients ##
 
 * [Command Line Client][cli]
 * [JDBC Driver][jdbc]
-* [SQL dialect][sql]
-* [Configuration file][config]
-* [Docker deployment][docker]
 
 ## Research ##
 
@@ -32,3 +37,4 @@
 [tutorial]: https://github.com/IITDBGroup/HRDBMS/wiki/tutorial
 [config]: https://github.com/IITDBGroup/HRDBMS/wiki/config_file
 [docker]: https://github.com/IITDBGroup/HRDBMS/wiki/docker
+[external]: https://github.com/IITDBGroup/HRDBMS/wiki/external_table
